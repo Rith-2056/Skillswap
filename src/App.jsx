@@ -20,6 +20,8 @@ import ProfilePage from "./pages/ProfilePage";
 import LoginPage from "./pages/LoginPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ChatsPage from "./pages/ChatsPage";
+import DashboardPage from "./pages/DashboardPage";
+import SkillMatchesPage from "./pages/SkillMatchesPage";
 
 // AnimatePresence wrapper for route transitions
 const AnimatedRoutes = ({ user, karma, loading }) => {
@@ -63,14 +65,16 @@ const AnimatedRoutes = ({ user, karma, loading }) => {
         {/* Protected routes with MainLayout */}
         <Route element={
           <ProtectedRoute user={user}>
-            <MainLayout 
-              user={user} 
-              karma={karma} 
-              pageTransitions={getPageTransitions()} 
+            <MainLayout
+              user={user}
+              karma={karma}
+              pageTransitions={getPageTransitions()}
             />
           </ProtectedRoute>
         }>
           <Route path="/" element={<HomePage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/skill-matches" element={<SkillMatchesPage />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/my-contributions" element={<MyContributionsPage />} />
           <Route path="/profile" element={<ProfilePage />} />

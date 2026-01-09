@@ -281,7 +281,8 @@ export const getUserChats = async (userId) => {
     
     // First check if the chats collection exists and is accessible
     try {
-      await getDocs(limit(1)(chatsRef));
+      const testQuery = query(chatsRef, limit(1));
+      await getDocs(testQuery);
       console.log("Chats collection exists and is accessible");
     } catch (error) {
       if (error.code === 'permission-denied') {
@@ -354,6 +355,8 @@ export const getUserChats = async (userId) => {
             ...chatData.lastMessage,
             timestamp: chatData.lastMessage.timestamp?.toDate() || new Date()
           } : null,
+          lastMessageText: chatData.lastMessage?.text || '',
+          lastMessageTime: chatData.lastMessage?.timestamp?.toDate() || chatData.updatedAt?.toDate() || new Date(),
           otherParticipant,
           unreadCount: chatData.unreadCount?.[userId] || 0
         };

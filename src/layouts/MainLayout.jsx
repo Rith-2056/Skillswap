@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, Outlet } from 'react-router-dom';
-import { UserCircle, LogOut, ChevronDown, Sparkles, Menu, X, MessageCircle, Home, Award, User, SkipForward } from 'lucide-react';
+import { UserCircle, LogOut, ChevronDown, Sparkles, Menu, X, MessageCircle, Home, Award, User, SkipForward, BarChart3 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { auth } from "../lib/firebase";
 import { signOut } from "firebase/auth";
@@ -82,6 +82,12 @@ const MainLayout = ({ user, karma, pageTransitions }) => {
             <nav className="hidden md:flex space-x-2" role="navigation" aria-label="Main Navigation">
               <NavLink to="/" current={location.pathname === '/'} icon={<Home size={18} />}>
                 Home
+              </NavLink>
+              <NavLink to="/dashboard" current={location.pathname === '/dashboard'} icon={<BarChart3 size={18} />}>
+                Dashboard
+              </NavLink>
+              <NavLink to="/skill-matches" current={location.pathname === '/skill-matches'} icon={<Users size={18} />}>
+                Skill Matches
               </NavLink>
               <NavLink to="/leaderboard" current={location.pathname === '/leaderboard'} icon={<Award size={18} />}>
                 Leaderboard
@@ -218,31 +224,47 @@ const MainLayout = ({ user, karma, pageTransitions }) => {
             aria-label="Mobile Navigation"
           >
             <div className="px-4 py-3 space-y-3">
-              <MobileNavLink 
-                to="/" 
-                current={location.pathname === '/'} 
+              <MobileNavLink
+                to="/"
+                current={location.pathname === '/'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 icon={<Home size={18} />}
               >
                 Home
               </MobileNavLink>
-              <MobileNavLink 
-                to="/leaderboard" 
-                current={location.pathname === '/leaderboard'} 
+              <MobileNavLink
+                to="/dashboard"
+                current={location.pathname === '/dashboard'}
+                onClick={() => setIsMobileMenuOpen(false)}
+                icon={<BarChart3 size={18} />}
+              >
+                Dashboard
+              </MobileNavLink>
+              <MobileNavLink
+                to="/skill-matches"
+                current={location.pathname === '/skill-matches'}
+                onClick={() => setIsMobileMenuOpen(false)}
+                icon={<Users size={18} />}
+              >
+                Skill Matches
+              </MobileNavLink>
+              <MobileNavLink
+                to="/leaderboard"
+                current={location.pathname === '/leaderboard'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 icon={<Award size={18} />}
               >
                 Leaderboard
               </MobileNavLink>
-              <MobileNavLink 
-                to="/my-contributions" 
-                current={location.pathname === '/my-contributions'} 
+              <MobileNavLink
+                to="/my-contributions"
+                current={location.pathname === '/my-contributions'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 icon={<Sparkles size={18} />}
               >
                 My Contributions
               </MobileNavLink>
-              <MobileNavLink 
+              <MobileNavLink
                 to="/chats" 
                 current={location.pathname === '/chats'} 
                 onClick={() => setIsMobileMenuOpen(false)}
